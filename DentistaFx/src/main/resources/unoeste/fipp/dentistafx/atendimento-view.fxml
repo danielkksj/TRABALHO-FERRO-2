@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="600.0" prefWidth="920.0"
+      xmlns="http://javafx.com/javafx/24.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="unoeste.fipp.dentistafx.AtendimentoViewController">
+
+    <children>
+
+        <!-- Menu rápido -->
+        <MenuBar nodeOrientation="RIGHT_TO_LEFT" style="-fx-background-color: #FFD580; -fx-background-radius: 4;">
+            <menus>
+                <Menu mnemonicParsing="false" style="-fx-color: white;" text="▒">
+                    <items>
+                        <MenuItem mnemonicParsing="false" onAction="#onPaciente" text="PACIENTE"/>
+                        <MenuItem mnemonicParsing="false" onAction="#onMedico" text="MÉDICO"/>
+                        <MenuItem mnemonicParsing="false" onAction="#onMaterial" text="MATERIAL"/>
+                        <MenuItem mnemonicParsing="false" onAction="#onProcedimento" text="PROCEDIMENTO"/>
+                    </items>
+                </Menu>
+            </menus>
+            <VBox.margin>
+                <Insets left="10.0" right="10.0"/>
+            </VBox.margin>
+        </MenuBar>
+
+        <HBox spacing="12" VBox.vgrow="ALWAYS">
+            <children>
+
+                <!-- Filtros -->
+                <VBox alignment="CENTER" minWidth="220.0" prefWidth="240.0" spacing="10.0"
+                      style="-fx-background-color: gray; -fx-background-radius: 8;">
+                    <children>
+                        <Label text="Data" textFill="#d7ee0a"/>
+                        <DatePicker fx:id="dpDia" prefHeight="25.0" prefWidth="160.0" style="-fx-font-size: 14;"/>
+
+                        <Label text="Dentista" textFill="#d7ee0a">
+                            <VBox.margin><Insets top="20.0"/></VBox.margin>
+                        </Label>
+                        <ComboBox fx:id="cbDentista" prefHeight="25.0" prefWidth="180.0" style="-fx-font-size: 14;"/>
+
+                        <Label text="Horário" textFill="#d7ee0a">
+                            <VBox.margin><Insets top="20.0"/></VBox.margin>
+                        </Label>
+                        <ComboBox fx:id="cbHora" prefHeight="25.0" prefWidth="120.0" style="-fx-font-size: 14;"/>
+
+                        <Button text="Carregar" onAction="#onCarregar" prefWidth="160.0" style="-fx-background-color: #BBBBFF;" textFill="WHITE">
+                            <font><Font name="System Bold" size="13.0"/></font>
+                        </Button>
+                    </children>
+                    <HBox.margin><Insets bottom="12.0" left="12.0" top="12.0"/></HBox.margin>
+                </VBox>
+
+                <!-- Área principal: relato + itens -->
+                <VBox HBox.hgrow="ALWAYS" spacing="10">
+                    <children>
+
+                        <!-- Relato -->
+                        <TitledPane text="Relato do Atendimento" expanded="true">
+                            <content>
+                                <TextArea fx:id="taRelato" wrapText="true" prefRowCount="4"/>
+                            </content>
+                        </TitledPane>
+
+                        <HBox spacing="10">
+                            <children>
+                                <!-- Materiais -->
+                                <VBox VBox.vgrow="ALWAYS">
+                                    <children>
+                                        <Label text="Materiais"/>
+                                        <TableView fx:id="tblMateriais" VBox.vgrow="ALWAYS">
+                                            <columns>
+                                                <TableColumn fx:id="colMat" text="Material" prefWidth="220.0"/>
+                                                <TableColumn fx:id="colQtMat" text="Qtde" prefWidth="80.0"/>
+                                            </columns>
+                                            <columnResizePolicy>
+                                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
+                                            </columnResizePolicy>
+                                        </TableView>
+                                        <HBox spacing="8">
+                                            <children>
+                                                <Button text="Adicionar" onAction="#onAddMaterial"/>
+                                                <Button text="Remover" onAction="#onRemMaterial"/>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+
+                                <!-- Procedimentos -->
+                                <VBox VBox.vgrow="ALWAYS">
+                                    <children>
+                                        <Label text="Procedimentos"/>
+                                        <TableView fx:id="tblProced" VBox.vgrow="ALWAYS">
+                                            <columns>
+                                                <TableColumn fx:id="colProc" text="Procedimento" prefWidth="220.0"/>
+                                                <TableColumn fx:id="colQtProc" text="Qtde" prefWidth="80.0"/>
+                                            </columns>
+                                            <columnResizePolicy>
+                                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
+                                            </columnResizePolicy>
+                                        </TableView>
+                                        <HBox spacing="8">
+                                            <children>
+                                                <Button text="Adicionar" onAction="#onAddProced"/>
+                                                <Button text="Remover" onAction="#onRemProced"/>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+
+                        <!-- Ações -->
+                        <HBox alignment="CENTER" spacing="50.0"
+                              style="-fx-background-color: gray; -fx-background-radius: 8;">
+                            <children>
+                                <Button onAction="#onSalvar" prefHeight="37.0" prefWidth="220.0"
+                                        style="-fx-background-color: #66C08A;" text="Salvar Atendimento" textFill="WHITE">
+                                    <font><Font name="System Bold" size="14.0"/></font>
+                                </Button>
+                            </children>
+                            <VBox.margin><Insets bottom="8.0" left="12.0" right="12.0"/></VBox.margin>
+                        </HBox>
+
+                    </children>
+                    <VBox.margin><Insets right="12.0"/></VBox.margin>
+                </VBox>
+
+            </children>
+        </HBox>
+
+    </children>
+
+    <padding>
+        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0"/>
+    </padding>
+</VBox>

@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE jasperReport PUBLIC "-//JasperReports//DTD Report Design//EN"
+        "http://jasperreports.sourceforge.net/dtds/jasperreport.dtd">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+              http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="rel_ficha_paciente"
+              pageWidth="595" pageHeight="842" columnWidth="515" leftMargin="40" rightMargin="40" topMargin="30" bottomMargin="30"
+              whenNoDataType="AllSectionsNoDetail" uuid="d8d3a8b2-9e2f-4a0a-a1c8-11b6af2f8f33" isIgnorePagination="false">
+
+    <!-- === Fields expected from SQL dataset === -->
+    <field name="pac_id" class="java.lang.Integer"/>
+    <field name="pac_nome" class="java.lang.String"/>
+    <field name="pac_cpf" class="java.lang.String"/>
+    <field name="pac_email" class="java.lang.String"/>
+    <field name="pac_fone" class="java.lang.String"/>
+    <field name="pac_cep" class="java.lang.String"/>
+    <field name="pac_rua" class="java.lang.String"/>
+    <field name="pac_numero" class="java.lang.String"/>
+    <field name="pac_bairro" class="java.lang.String"/>
+    <field name="pac_cidade" class="java.lang.String"/>
+    <field name="pac_uf" class="java.lang.String"/>
+    <field name="pac_histo" class="java.lang.String"/>
+
+    <field name="con_id" class="java.lang.Integer"/>
+    <field name="con_data" class="java.sql.Date"/>
+    <field name="con_horario" class="java.lang.Integer"/>
+    <field name="con_relato" class="java.lang.String"/>
+    <field name="den_nome" class="java.lang.String"/>
+
+    <field name="tipo" class="java.lang.String"/>
+    <field name="item_desc" class="java.lang.String"/>
+    <field name="quant" class="java.lang.Integer"/>
+
+    <!-- Groups: Paciente -> Consulta -->
+    <group name="grpPaciente">
+        <groupExpression><![CDATA[$F{pac_id}]]></groupExpression>
+        <groupHeader>
+            <band height="150">
+                <staticText>
+                    <reportElement x="0" y="0" width="515" height="22" uuid="title-1"/>
+                    <textElement textAlignment="Center">
+                        <font size="16" isBold="true"/>
+                    </textElement>
+                    <text><![CDATA[FICHA DO PACIENTE]]></text>
+                </staticText>
+
+                <line>
+                    <reportElement x="0" y="24" width="515" height="1" uuid="line-1"/>
+                </line>
+
+                <!-- Dados do Paciente -->
+                <staticText>
+                    <reportElement x="0" y="30" width="80" height="16" uuid="st-nome"/>
+                    <textElement><font isBold="true"/></textElement>
+                    <text><![CDATA[Nome:]]></text>
+                </staticText>
+                <textField>
+                    <reportElement x="85" y="30" width="430" height="16" uuid="tf-nome"/>
+                    <textFieldExpression><![CDATA[$F{pac_nome}]]></textFieldExpression>
+                </textField>
+
+                <staticText>
+                    <reportElement x="0" y="48" width="80" height="16" uuid="st-cpf"/>
+                    <textElement><font isBold="true"/></textElement>
+                    <text><![CDATA[CPF:]]></text>
+                </staticText>
+                <textField>
+                    <reportElement x="85" y="48" width="120" height="16" uuid="tf-cpf"/>
+                    <textFieldExpression><![CDATA[$F{pac_cpf}]]></textFieldExpression>
+                </textField>
+
+                <staticText>
+                    <reportElement x="220" y="48" width="80" height="16" uuid="st-fone"/>
+                    <textElement><font isBold="true"/></textElement>
+                    <text><![CDATA[Fone:]]></text>
+                </staticText>
+                <textField>
+                    <reportElement x="265" y="48" width="250" height="16" uuid="tf-fone"/>
+                    <textFieldExpression><![CDATA[$F{pac_fone}]]></textFieldExpression>
+                </textField>
+
+                <staticText>
+                    <reportElement x="0" y="66" width="80" height="16" uuid="st-email"/>
+                    <textElement><font isBold="true"/></textElement>
+                    <text><![CDATA[E-mail:]]></text>
+                </staticText>
+                <textField>
+                    <reportElement x="85" y="66" width="430" height="16" uuid="tf-email"/>
+                    <textFieldExpression><![CDATA[$F{pac_email}]]></textFieldExpression>
+                </textField>
+
+                <staticText>
+                    <reportElement x="0" y="84" width="80" height="16" uuid="st-end"/>
+                    <textElement><font isBold="true"/></textElement>
+                    <text><![CDATA[Endereço:]]></text>
+                </staticText>
+                <textField>
+                    <reportElement x="85" y="84" width="430" height="16" uuid="tf-end"/>
+                    <textFieldExpression><![CDATA[
+$F{pac_rua} + ", " + $F{pac_numero} + " - " + $F{pac_bairro} + " - " + $F{pac_cidade} + "/" + $F{pac_uf} + " - CEP " + $F{pac_cep}
+                    ]]></textFieldExpression>
+                </textField>
+
+                <staticText>
+                    <reportElement x="0" y="102" width="120" height="16" uuid="st-hist"/>
+                    <textElement><font isBold="true"/></textElement>
+                    <text><![CDATA[Histórico clínico:]]></text>
+                </staticText>
+                <textField isStretchWithOverflow="true">
+                    <reportElement x="125" y="102" width="390" height="40" uuid="tf-hist"/>
+                    <textFieldExpression><![CDATA[$F{pac_histo}]]></textFieldExpression>
+                </textField>
+            </band>
+        </groupHeader>
+    </group>
+
+    <group name="grpConsulta">
+        <groupExpression><![CDATA[$F{con_id}]]></groupExpression>
+        <groupHeader>
+            <band height="86">
+                <line>
+                    <reportElement x="0" y="0" width="515" height="1" uuid="line-2"/>
+                </line>
+
+                <staticText>
+                    <reportElement x="0" y="8" width="100" height="16" uuid="st-data"/>
+                    <textElement><font isBold="true"/></textElement>
+                    <text><![CDATA[Data/Hora:]]></text>
+                </staticText>
+                <textField>
+                    <reportElement x="105" y="8" width="180" height="16" uuid="tf-datahora"/>
+                    <textFieldExpression><![CDATA[
+new java.text.SimpleDateFormat("dd/MM/yyyy").format($F{con_data})
++ " " + String.format("%02d:00", (8 + ($F{con_horario} == null ? 0 : $F{con_horario}.intValue())))
+                    ]]></textFieldExpression>
+                </textField>
+
+                <staticText>
+                    <reportElement x="300" y="8" width="70" height="16" uuid="st-dentista"/>
+                    <textElement><font isBold="true"/></textElement>
+                    <text><![CDATA[Dentista:]]></text>
+                </staticText>
+                <textField>
+                    <reportElement x="370" y="8" width="145" height="16" uuid="tf-dentista"/>
+                    <textFieldExpression><![CDATA[$F{den_nome}]]></textFieldExpression>
+                </textField>
+
+                <staticText>
+                    <reportElement x="0" y="28" width="60" height="16" uuid="st-relato"/>
+                    <textElement><font isBold="true"/></textElement>
+                    <text><![CDATA[Relato:]]></text>
+                </staticText>
+                <textField isStretchWithOverflow="true">
+                    <reportElement x="65" y="28" width="450" height="36" uuid="tf-relato"/>
+                    <textFieldExpression><![CDATA[$F{con_relato}]]></textFieldExpression>
+                </textField>
+
+                <!-- Cabeçalho dos itens -->
+                <staticText>
+                    <reportElement x="0" y="70" width="80" height="16" uuid="st-tipo"/>
+                    <textElement><font isBold="true"/></textElement>
+                    <text><![CDATA[TIPO]]></text>
+                </staticText>
+                <staticText>
+                    <reportElement x="90" y="70" width="340" height="16" uuid="st-desc"/>
+                    <textElement><font isBold="true"/></textElement>
+                    <text><![CDATA[DESCRIÇÃO]]></text>
+                </staticText>
+                <staticText>
+                    <reportElement x="440" y="70" width="75" height="16" uuid="st-qt"/>
+                    <textElement><font isBold="true"/></textElement>
+                    <text><![CDATA[QTDE]]></text>
+                </staticText>
+            </band>
+        </groupHeader>
+    </group>
+
+    <!-- Detail: lista de itens (materiais e procedimentos) -->
+    <detail>
+        <band height="18">
+            <textField>
+                <reportElement x="0" y="0" width="80" height="16" uuid="tf-tipo"/>
+                <textFieldExpression><![CDATA[$F{tipo}]]></textFieldExpression>
+            </textField>
+            <textField isStretchWithOverflow="true">
+                <reportElement x="90" y="0" width="340" height="16" uuid="tf-desc"/>
+                <textFieldExpression><![CDATA[$F{item_desc}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="440" y="0" width="75" height="16" uuid="tf-quant"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[$F{quant}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <pageFooter>
+        <band height="16">
+            <textField>
+                <reportElement x="0" y="0" width="300" height="16" uuid="tf-dataimp"/>
+                <textFieldExpression><![CDATA["Impresso em: " + new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format(new java.util.Date())]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="430" y="0" width="85" height="16" uuid="tf-pagina"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+</jasperReport>

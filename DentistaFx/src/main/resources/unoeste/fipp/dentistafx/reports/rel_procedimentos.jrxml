@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+              http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="rel_procedimentos"
+              pageWidth="595" pageHeight="842" columnWidth="515" leftMargin="40" rightMargin="40" topMargin="30" bottomMargin="30"
+              whenNoDataType="AllSectionsNoDetail">
+
+    <field name="pro_id" class="java.lang.Integer"/>
+    <field name="pro_desc" class="java.lang.String"/>
+    <field name="pro_tempo" class="java.lang.Integer"/>
+    <field name="pro_valor" class="java.math.BigDecimal"/>
+
+    <title>
+        <band height="40">
+            <staticText>
+                <reportElement x="0" y="0" width="515" height="22"/>
+                <textElement textAlignment="Center">
+                    <font size="16" isBold="true"/>
+                </textElement>
+                <text><![CDATA[RELAÇÃO DE PROCEDIMENTOS]]></text>
+            </staticText>
+            <line>
+                <reportElement x="0" y="28" width="515" height="1"/>
+            </line>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="18">
+            <staticText><reportElement x="0"   y="0" width="40"  height="16"/><textElement><font isBold="true"/></textElement><text><![CDATA[ID]]></text></staticText>
+            <staticText><reportElement x="50"  y="0" width="270" height="16"/><textElement><font isBold="true"/></textElement><text><![CDATA[DESCRIÇÃO]]></text></staticText>
+            <staticText><reportElement x="330" y="0" width="75"  height="16"/><textElement textAlignment="Center"><font isBold="true"/></textElement><text><![CDATA[TEMPO]]></text></staticText>
+            <staticText><reportElement x="420" y="0" width="95"  height="16"/><textElement textAlignment="Right"><font isBold="true"/></textElement><text><![CDATA[VALOR (R$)]]></text></staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="18">
+            <textField><reportElement x="0"   y="0" width="40"  height="16"/><textFieldExpression><![CDATA[$F{pro_id}]]></textFieldExpression></textField>
+            <textField isStretchWithOverflow="true"><reportElement x="50"  y="0" width="270" height="16"/><textFieldExpression><![CDATA[$F{pro_desc}]]></textFieldExpression></textField>
+            <textField><reportElement x="330" y="0" width="75"  height="16"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$F{pro_tempo} + " min"]]></textFieldExpression></textField>
+            <textField><reportElement x="420" y="0" width="95"  height="16"/><textElement textAlignment="Right"/><textFieldExpression><![CDATA[new java.text.DecimalFormat("#,##0.00").format($F{pro_valor})]]></textFieldExpression></textField>
+        </band>
+    </detail>
+
+    <pageFooter>
+        <band height="16">
+            <textField><reportElement x="0" y="0" width="300" height="16"/><textFieldExpression><![CDATA["Impresso em: " + new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format(new java.util.Date())]]></textFieldExpression></textField>
+            <textField><reportElement x="430" y="0" width="85" height="16"/><textElement textAlignment="Right"/><textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression></textField>
+        </band>
+    </pageFooter>
+</jasperReport>

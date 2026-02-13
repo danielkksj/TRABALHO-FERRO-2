@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>Ajuda do DentalFX</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* Menu lateral */
+        .sidenav {
+            height: 100%;
+            width: 220px;
+            position: fixed;
+            z-index: 1;
+            top: 0;
+            left: 0;
+            background-color: #111;
+            overflow-x: hidden;
+        }
+
+        .sidenav h1 {
+            color: #fff;
+            font-size: 18px;
+            padding: 16px;
+            margin: 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .sidenav a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 14px;
+        }
+
+        .sidenav a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+
+        /* Conteúdo principal */
+        .content {
+            margin-left: 220px;
+            padding: 20px 30px;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        h3 {
+            color: #444;
+            margin-top: 25px;
+        }
+
+        ol {
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .dica {
+            background-color: #f5f5f5;
+            border-left: 4px solid #2196F3;
+            padding: 8px 12px;
+            margin: 10px 0 20px 0;
+            font-size: 13px;
+        }
+
+        .atalho {
+            font-family: Consolas, monospace;
+            background-color: #eee;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidenav">
+    <h1>Ajuda DentalFX</h1>
+    <a href="#agendar">Agendando uma consulta</a>
+    <a href="#cancelar">Cancelando uma consulta</a>
+    <a href="#backup">Realizando backup e restore</a>
+</div>
+
+<div class="content">
+    <h2>Guia Rápido de Uso</h2>
+    <p>Esta página descreve, de forma resumida, como utilizar as principais funções do sistema
+        <strong>DentalFX</strong>: agendar consultas, cancelar agendamentos e realizar backup/restore
+        do banco de dados.</p>
+
+    <!-- Agendando uma consulta -->
+    <section id="agendar">
+        <h2>Agendando uma consulta</h2>
+        <p>Para registrar um novo agendamento na agenda do dentista:</p>
+
+        <h3>Passo a passo</h3>
+        <ol>
+            <li>Abra o sistema <strong>DentalFX</strong> e faça o login com seu usuário e senha.</li>
+            <li>Na tela principal, acesse a <strong>tela de Agendamento</strong>
+                (menu ou botão de agenda, conforme configurado na aplicação).</li>
+            <li>Na lateral esquerda da tela de agendamento:
+                <ol type="a">
+                    <li>Selecione a <strong>data da consulta</strong> no campo <em>Data da Consulta</em>.</li>
+                    <li>Selecione o <strong>dentista</strong> desejado na lista de dentistas.</li>
+                </ol>
+            </li>
+            <li>A tabela da direita mostrará os <strong>horários disponíveis</strong> daquele dia,
+                organizados de 1 em 1 hora, das 08h às 18h.</li>
+            <li>Clique na linha correspondente ao <strong>horário</strong> que deseja agendar.</li>
+            <li>Clique no botão <strong>“Agendar”</strong>.</li>
+            <li>Na janela que for exibida, escolha o <strong>paciente</strong> (ou cadastre um novo paciente,
+                se ainda não existir) e confirme o agendamento.</li>
+        </ol>
+
+        <div class="dica">
+            <strong>Dica:</strong> um mesmo paciente pode ter vários agendamentos com dentistas diferentes.
+            Verifique sempre a data e o horário antes de confirmar para evitar conflitos.
+        </div>
+    </section>
+
+    <!-- Cancelando uma consulta -->
+    <section id="cancelar">
+        <h2>Cancelando uma consulta</h2>
+        <p>Quando um paciente desmarcar ou precisar alterar o horário, é possível cancelar o agendamento
+            diretamente pela agenda do dia.</p>
+
+        <h3>Passo a passo</h3>
+        <ol>
+            <li>Acesse a <strong>tela de Agendamento</strong> do DentalFX.</li>
+            <li>Selecione a <strong>data</strong> em que a consulta está marcada, no campo
+                <em>Data da Consulta</em>.</li>
+            <li>Selecione o <strong>dentista</strong> correspondente.</li>
+            <li>Na tabela de horários, localize o registro que deseja cancelar
+                (verificando paciente e horário).</li>
+            <li>Clique na linha da consulta que será cancelada.</li>
+            <li>Clique no botão <strong>“Cancelar Agendamento”</strong>.</li>
+            <li>Confirme a operação quando o sistema solicitar.</li>
+        </ol>
+
+        <div class="dica">
+            <strong>Importante:</strong> o cancelamento remove o horário agendado para que
+            possa ser utilizado por outro paciente. Verifique sempre se está cancelando a
+            consulta correta.
+        </div>
+    </section>
+
+    <!-- Backup e Restore -->
+    <section id="backup">
+        <h2>Realizando backup e restore do banco de dados</h2>
+        <p>O DentalFX permite gerar um arquivo de backup da base de dados e restaurá-lo quando necessário.
+            Essas funções ficam no menu do sistema.</p>
+
+        <h3>Fazendo backup</h3>
+        <ol>
+            <li>Na tela principal, acesse o menu <strong>Sistema &gt; Backup</strong>.</li>
+            <li>Será aberta uma janela para você escolher onde salvar o arquivo
+                <strong>.sql</strong> de backup.</li>
+            <li>Escolha a pasta desejada, digite um <strong>nome para o arquivo</strong>
+                (por exemplo, <em>backup_dentalfx.sql</em>) e clique em <em>Salvar</em>.</li>
+            <li>O sistema chamará a rotina de backup (função
+                <span class="atalho">Seguranca.backup(...)</span>) e gravará o conteúdo
+                do banco de dados nesse arquivo.</li>
+        </ol>
+
+        <div class="dica">
+            <strong>Recomendação:</strong> mantenha sempre cópias de backup em locais seguros,
+            como um HD externo ou serviço de nuvem.
+        </div>
+
+        <h3>Fazendo restore</h3>
+        <ol>
+            <li>No menu principal, acesse <strong>Sistema &gt; Restore</strong>.</li>
+            <li>Selecione o arquivo de backup <strong>.sql</strong> que você deseja restaurar.</li>
+            <li>Confirme a operação. O sistema irá executar o restore da base de dados a partir
+                desse arquivo.</li>
+            <li>Ao final, os dados voltarão ao estado em que estavam no momento em que o backup foi criado.</li>
+        </ol>
+
+        <div class="dica">
+            <strong>Atenção:</strong> o restore normalmente <strong>substitui</strong> os dados atuais
+            pelos dados do arquivo de backup. Use essa função apenas quando tiver certeza de que
+            deseja recuperar aquele estado da base.
+        </div>
+    </section>
+</div>
+
+</body>
+</html>
